@@ -1,0 +1,48 @@
+.collector-container {
+    padding: 30px;
+}
+
+.collector-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.collector-table th,
+.collector-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.collector-table th {
+    background: #2c3e50;
+    color: white;
+}
+
+.progress-bar {
+    width: 100%;
+    background: #eee;
+    height: 10px;
+    border-radius: 5px;
+    margin-bottom: 5px;
+}
+
+.progress-fill {
+    height: 10px;
+    background: #27ae60;
+    border-radius: 5px;
+}
+
+.danger-btn {
+    background: #e74c3c;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.danger-btn:hover {
+    background: #c0392b;
+}

@@ -1,0 +1,47 @@
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: #64748b;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bottom-nav a.active {
+    color: #22c55e;
+}
+
+.scan-btn {
+    background: #22c55e;
+    color: white !important;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    transform: translateY(-20%);
+    box-shadow: 0 8px 25px rgba(34, 197, 94, 0.5);
+}
+
+/* Hide on desktop */
+@media (min-width: 900px) {
+    .bottom-nav {
+        display: none;
+    }
+}

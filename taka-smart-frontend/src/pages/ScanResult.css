@@ -1,0 +1,59 @@
+.scan-result-container {
+    min-height: 100vh;
+    background: #f4f6f8;
+    padding: 30px;
+    text-align: center;
+}
+
+.scan-result-container h2 {
+    margin-bottom: 20px;
+}
+
+.image-preview {
+    margin-bottom: 20px;
+}
+
+.image-placeholder {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: #666;
+}
+
+.result-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: 0 auto 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.result-card p {
+    margin-bottom: 10px;
+}
+
+.result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.result-actions button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #2ecc71;
+    color: #ffffff;
+}
+
+.result-actions button.secondary {
+    background: #3498db;
+}

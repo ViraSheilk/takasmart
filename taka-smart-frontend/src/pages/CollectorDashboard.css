@@ -1,0 +1,101 @@
+.collector-container {
+    padding: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.collector-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.collector-header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.points-card {
+    background: #1e8e3e;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.points-card h2 {
+    margin-top: 5px;
+    font-size: 26px;
+}
+
+.collector-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.assignment-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.assignment-info h3 {
+    margin-bottom: 8px;
+}
+
+.assignment-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.upload-box {
+    background: #f2f2f2;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.submit-btn {
+    background: #1e8e3e;
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.submit-btn:hover {
+    background: #166c2f;
+}
+
+.proof-preview {
+    width: 120px;
+    border-radius: 8px;
+    margin-top: 5px;
+}
+
+.pending-label {
+    color: #e69100;
+    font-weight: 600;
+}
+
+.done-label {
+    color: #1e8e3e;
+    font-weight: 700;
+}
+
+.no-assignments {
+    text-align: center;
+    color: gray;
+}

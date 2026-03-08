@@ -1,0 +1,45 @@
+.scan-page {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.camera-view,
+.preview-image {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 16px;
+    margin: 20px 0;
+}
+
+.capture-btn {
+    padding: 14px 30px;
+    border-radius: 50px;
+    border: none;
+    background: #2ecc71;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.switch-btn {
+    margin-top: 10px;
+    background: transparent;
+    border: none;
+    color: #3498db;
+    cursor: pointer;
+}
+
+.action-buttons button {
+    margin: 10px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.result-card {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f4f9f6;
+    border-radius: 12px;
+}

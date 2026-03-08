@@ -1,0 +1,78 @@
+.result-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* HEADER */
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.result-icon {
+    font-size: 36px;
+}
+
+.result-header h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 2px;
+}
+
+.confidence-text {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* CONFIDENCE BAR */
+.confidence-bar {
+    width: 100%;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    border-radius: 999px;
+}
+
+/* ADVICE */
+.result-advice {
+    background: #f0fdf4;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+.result-advice h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #166534;
+}
+
+.result-advice p {
+    font-size: 14px;
+    color: #14532d;
+}
+
+/* ECO IMPACT */
+.eco-impact {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: #475569;
+}
+
+.eco-impact span {
+    font-size: 18px;
+}

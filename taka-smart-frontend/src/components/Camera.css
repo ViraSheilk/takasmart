@@ -1,0 +1,61 @@
+.camera-container {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.camera-preview {
+    width: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.capture-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.capture-btn:active {
+    transform: scale(0.97);
+}
+
+.camera-buttons {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.capture-btn {
+    padding: 10px 15px;
+    background: #2ecc71;
+    border: none;
+    color: white;
+    border-radius: 5px;
+}
+
+.switch-btn {
+    padding: 10px 15px;
+    background: #3498db;
+    border: none;
+    color: white;
+    border-radius: 5px;
+}
+
+.camera-select {
+    margin-top: 10px;
+    padding: 6px;
+    border-radius: 6px;
+}
