@@ -38,7 +38,7 @@ function RequestWaste() {
             const data = await response.json();
 
             if (response.ok) {
-                setMessage("✅ Waste request submitted successfully!");
+                setMessage("Waste request submitted successfully!");
                 setWasteType("");
                 setLocation("");
             } else {
@@ -54,7 +54,7 @@ function RequestWaste() {
     return (
         <Layout>
             <div className="request-container">
-                <h2>Request Waste Collection ♻️</h2>
+                <h2>Request Waste Collection </h2>
 
                 <form onSubmit={handleSubmit} className="request-form">
                     <input
