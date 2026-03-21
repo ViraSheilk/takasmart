@@ -38,10 +38,10 @@ function ScanHistory() {
     );
 
     const getUserLevel = (points) => {
-        if (points >= 300) return "🌍 Eco Champion";
-        if (points >= 150) return "🌿 Green Advocate";
-        if (points >= 50) return "♻️ Eco Starter";
-        return "🌱 Beginner";
+        if (points >= 300) return " Eco Champion";
+        if (points >= 150) return "Green Advocate";
+        if (points >= 50) return " Eco Starter";
+        return " Beginner";
     };
 
     const userLevel = getUserLevel(totalPoints);
