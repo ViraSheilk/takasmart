@@ -7,9 +7,7 @@ from extensions import db
 waste_bp = Blueprint("waste_bp", __name__, url_prefix="/api/waste")
 
 
-# ===============================
-# USER - CREATE REQUEST
-# ===============================
+
 @waste_bp.route("/", methods=["POST"])
 @jwt_required()
 def create_waste_request():
@@ -38,9 +36,7 @@ def create_waste_request():
     return jsonify({"msg": "Waste request created"}), 201
 
 
-# ===============================
-# USER - VIEW MY REQUESTS  ✅ ADDED
-# ===============================
+
 @waste_bp.route("/my-requests", methods=["GET"])
 @jwt_required()
 def my_requests():
@@ -55,9 +51,6 @@ def my_requests():
     return jsonify([r.to_dict() for r in requests]), 200
 
 
-# ===============================
-# ADMIN - VIEW ALL REQUESTS
-# ===============================
 @waste_bp.route("/all", methods=["GET"])
 @jwt_required()
 def view_all_requests():
@@ -72,9 +65,7 @@ def view_all_requests():
     return jsonify([r.to_dict() for r in requests]), 200
 
 
-# ===============================
-# ADMIN - ASSIGN COLLECTOR
-# ===============================
+
 @waste_bp.route("/assign/<int:request_id>", methods=["PUT"])
 @jwt_required()
 def assign_collector(request_id):
@@ -105,9 +96,7 @@ def assign_collector(request_id):
     return jsonify({"msg": "Collector assigned"}), 200
 
 
-# ===============================
-# COLLECTOR - VIEW ASSIGNED
-# ===============================
+
 @waste_bp.route("/my-assignments", methods=["GET"])
 @jwt_required()
 def collector_assignments():
@@ -124,9 +113,7 @@ def collector_assignments():
     return jsonify([a.to_dict() for a in assignments]), 200
 
 
-# ===============================
-# COLLECTOR - MARK COMPLETED
-# ===============================
+
 @waste_bp.route("/complete/<int:request_id>", methods=["PUT"])
 @jwt_required()
 def complete_request(request_id):
@@ -201,9 +188,9 @@ def verify_request(request_id):
 
     waste_request.status = "verified"
 
-    # Reward collector
+    
     collector = User.query.get(waste_request.collector_id)
-    collector.points += 50   # reward amount
+    collector.points += 50   
 
     db.session.commit()
 
