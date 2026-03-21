@@ -12,17 +12,17 @@ class User(db.Model):
     points = db.Column(db.Integer, nullable=False, default=0)
     scans = db.relationship("Scan", backref="user", lazy="dynamic")
     role = db.Column(db.String(50), nullable=False,
-                     default="user")  # Add role field
+                     default="user")  
 
-    # 🔐 Hash password before saving
+    
     def set_password(self, password):
         self.password = generate_password_hash(password)
 
-    # 🔐 Check password
+    
     def check_password(self, password):
         return check_password_hash(self.password, password)
 
-    # ✅ THIS WAS MISSING
+
     def to_dict(self):
         return {
             "id": self.id,
