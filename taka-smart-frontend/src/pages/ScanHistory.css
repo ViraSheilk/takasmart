@@ -1,9 +1,7 @@
- /* ===== PAGE BACKGROUND ===== */
- body {
+ 
      background: linear-gradient(135deg, #e6f4ea, #f9fcfa);
  }
 
- /* ===== MAIN CONTAINER ===== */
  .history-container {
      max-width: 1100px;
      margin: 60px auto;
@@ -18,14 +16,14 @@
      color: #1b4332;
  }
 
- /* ===== SUMMARY SECTION ===== */
+
  .summary-section {
      display: flex;
      gap: 25px;
      margin-bottom: 50px;
  }
 
- /* ===== SUMMARY CARDS ===== */
+ 
  .summary-box {
      flex: 1;
      padding: 30px;
@@ -39,7 +37,7 @@
      transform: translateY(-6px);
  }
 
- /* Different colors for each card */
+
  .summary-box:nth-child(1) {
      background: linear-gradient(135deg, #1b4332, #2d6a4f);
  }
@@ -63,7 +61,7 @@
      font-weight: bold;
  }
 
- /* ===== ACTIVITY SECTION ===== */
+
  .activity-section {
      background: white;
      padding: 30px;
@@ -77,7 +75,7 @@
      color: #1b4332;
  }
 
- /* ===== HISTORY CARDS ===== */
+
  .history-card {
      background: white;
      padding: 25px;
@@ -102,7 +100,7 @@
      color: #444;
  }
 
- /* ===== RESPONSIVE ===== */
+
  @media (max-width: 768px) {
      .summary-section {
          flex-direction: column;
