@@ -7,7 +7,7 @@
     gap: 25px;
 }
 
-/* ===== SHARED CARD STYLE ===== */
+
 
 .profile-card {
     background: #ffffff;
@@ -16,7 +16,6 @@
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
 }
 
-/* ===== PROFILE TOP ===== */
 
 .profile-top {
     display: flex;
@@ -47,7 +46,7 @@
     color: #666;
 }
 
-/* ===== STATS SECTION ===== */
+
 
 .stats-card {
     display: flex;
@@ -79,24 +78,22 @@
     opacity: 0.9;
 }
 
-/* ===== INDIVIDUAL STAT COLORS ===== */
 
-/* Points - Green */
 .stat-box:nth-child(1) {
     background: linear-gradient(135deg, #2ecc71, #27ae60);
 }
 
-/* Scans - Blue */
+
 .stat-box:nth-child(2) {
     background: linear-gradient(135deg, #3498db, #2980b9);
 }
 
-/* Badge - Gold */
+
 .stat-box:nth-child(3) {
     background: linear-gradient(135deg, #f39c12, #d35400);
 }
 
-/* ===== PROGRESS BAR ===== */
+
 
 .progress-wrapper {
     margin-top: 12px;
@@ -119,7 +116,7 @@
     color: rgba(255, 255, 255, 0.9);
 }
 
-/* ===== INPUTS ===== */
+
 
 input {
     width: 100%;
@@ -135,7 +132,7 @@ input:focus {
     border-color: #2ecc71;
 }
 
-/* ===== BUTTONS ===== */
+
 
 button {
     padding: 8px 14px;
@@ -169,13 +166,13 @@ button:hover {
     text-decoration: underline;
 }
 
-/* ===== SECURITY ===== */
+
 
 .security-card h3 {
     margin-top: 0;
 }
 
-/* ===== LOGOUT ===== */
+
 
 .logout-btn {
     background: #e74c3c;
@@ -187,7 +184,7 @@ button:hover {
     background: #c0392b;
 }
 
-/* ===== RESPONSIVE ===== */
+
 
 @media (max-width: 768px) {
     .stats-card {
