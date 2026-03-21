@@ -40,7 +40,7 @@ function Rewards() {
         }
     };
 
-    // 🎖 Badge Logic
+  
     const ecoStarter = points >= 0;
     const ecoHero = points >= 100;
     const planetProtector = points >= 300;
@@ -51,12 +51,12 @@ function Rewards() {
 
                 <header className="rewards-header">
                     <h1>Your Rewards</h1>
-                    <p>Earn points by scanning waste and recycling responsibly ♻️</p>
+                    <p>Earn points by scanning waste and recycling responsibly </p>
                 </header>
 
                 {/* POINTS SUMMARY */}
                 <section className="points-summary">
-                    <h2>🌟 Total Points</h2>
+                    <h2>Total Points</h2>
                     <p className="points-value">{points}</p>
                     <small>Keep scanning to earn more</small>
                 </section>
@@ -68,17 +68,17 @@ function Rewards() {
                     <div className="badges-grid">
 
                         <div className={`badge-card ${ecoStarter ? "active" : "locked"}`}>
-                            🌱
+                            
                             <span>Eco Starter</span>
                         </div>
 
                         <div className={`badge-card ${ecoHero ? "active" : "locked"}`}>
-                            🌿
+                            
                             <span>Eco Hero</span>
                         </div>
 
                         <div className={`badge-card ${planetProtector ? "active" : "locked"}`}>
-                            🌍
+                            
                             <span>Planet Protector</span>
                         </div>
 
@@ -91,7 +91,7 @@ function Rewards() {
 
                     <div className="reward-card">
                         <div>
-                            <strong>🎁 Airtime Voucher</strong>
+                            <strong> Airtime Voucher</strong>
                             <p>Redeem for 100 points</p>
                         </div>
                         <button disabled={points < 100}>
