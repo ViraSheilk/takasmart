@@ -17,7 +17,7 @@ function SignUp() {
         e.preventDefault();
         setMessage("");
 
-        // ✅ Confirm password check
+        
         if (password !== confirmPassword) {
             setMessage("Passwords do not match");
             return;
