@@ -20,24 +20,16 @@ def create_app():
         supports_credentials=True
     )
 
-    # ----------------------------
-    # Register Blueprints
-    # ----------------------------
 
-    # Auth already does NOT define url_prefix inside blueprint
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
 
-    # Scan blueprint already defines:
-    # url_prefix="/api/scan"
+    
     app.register_blueprint(scan_bp)
 
-    # Waste request blueprint already defines:
-    # url_prefix="/api/waste"
+    
     app.register_blueprint(waste_bp)
 
-    # ----------------------------
-    # Root Route
-    # ----------------------------
+   
     @app.route("/")
     def home():
         return jsonify({
