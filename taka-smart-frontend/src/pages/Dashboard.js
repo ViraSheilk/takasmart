@@ -19,7 +19,7 @@ function Dashboard() {
             }
 
             try {
-                // ✅ Fetch profile (includes points)
+                
                 const profileResponse = await fetch(
                     `http://192.168.100.49:5000/api/auth/profile`,
                     {
@@ -38,7 +38,7 @@ function Dashboard() {
                 const profileData = await profileResponse.json();
                 setUser(profileData);
 
-                // ✅ Fetch scan history
+               
                 const historyResponse = await fetch(
                     `${API_BASE_URL}/api/scan/history`,
                     {
@@ -78,7 +78,7 @@ function Dashboard() {
                 {/* HEADER */}
                 <header className="dashboard-header">
                     <div className="header-text">
-                        <h1>Welcome, {user.username} 👋</h1>
+                        <h1>Welcome, {user.username} </h1>
                         <p className="subtitle">
                             AI-powered waste classification for smarter recycling
                         </p>
@@ -108,7 +108,7 @@ function Dashboard() {
 
                     <div className="stat-card clickable">
                         <h3>Badge</h3>
-                        <p>Eco Starter 🌱</p>
+                        <p>Eco Starter </p>
                         <small>Achievements</small>
                     </div>
                 </section>
@@ -125,7 +125,7 @@ function Dashboard() {
                     </div>
 
                     <p className="progress-text">
-                        You’ve earned <strong>{user.points}</strong> eco points 🌍
+                        You’ve earned <strong>{user.points}</strong> eco points 
                     </p>
                 </section>
 
@@ -146,19 +146,19 @@ function Dashboard() {
                         className="primary-action"
                         onClick={() => navigate("/request-waste")}
                     >
-                        ♻️ Request Waste Pickup
+                        Request Waste Pickup
                     </button>
 
                     <button
                         className="secondary-action"
                         onClick={() => navigate("/my-requests")}
                     >
-                        📄 My Requests
+                        My Requests
                     </button>
 
 
                     <button className="secondary-action">
-                        📍 Find Collection Points
+                        Find Collection Points
                     </button>
                 </section>
 
