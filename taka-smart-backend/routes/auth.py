@@ -15,10 +15,6 @@ import io
 
 auth_bp = Blueprint("auth_bp", __name__)
 
-# ===============================
-# REGISTER
-# ===============================
-
 
 @auth_bp.route("/register", methods=["POST"])
 def register():
@@ -30,7 +26,7 @@ def register():
     username = data.get("username")
     email = data.get("email")
     password = data.get("password")
-    role = data.get("role", "user")  # default role
+    role = data.get("role", "user")  
 
     if not username or not email or not password:
         return jsonify({"msg": "All fields are required"}), 400
@@ -47,7 +43,7 @@ def register():
         username=username,
         email=email,
         password=hashed_password,
-        role=role  # set role (admin/user)
+        role=role  
     )
 
     db.session.add(new_user)
@@ -61,9 +57,7 @@ def register():
     }), 201
 
 
-# ===============================
-# LOGIN
-# ===============================
+
 @auth_bp.route("/login", methods=["POST"])
 def login():
     data = request.get_json()
@@ -86,13 +80,11 @@ def login():
 
     return jsonify({
         "access_token": access_token,
-        "role": user.role  # 👈 IMPORTANT for frontend
+        "role": user.role 
     }), 200
 
 
-# ===============================
-# PROFILE
-# ===============================
+
 @auth_bp.route("/profile", methods=["GET"])
 @jwt_required()
 def profile():
@@ -118,13 +110,11 @@ def profile():
         "points": user.points,
         "total_scans": total_scans,
         "badge": badge,
-        "role": user.role  # 👈 send role
+        "role": user.role  
     }), 200
 
 
-# ===============================
-# UPDATE PROFILE
-# ===============================
+
 @auth_bp.route("/update-profile", methods=["PUT"])
 @jwt_required()
 def update_profile():
@@ -150,9 +140,7 @@ def update_profile():
     return jsonify({"msg": "Profile updated successfully"}), 200
 
 
-# ===============================
-# CHANGE PASSWORD
-# ===============================
+
 @auth_bp.route("/change-password", methods=["PUT"])
 @jwt_required()
 def change_password():
@@ -185,7 +173,7 @@ def change_password():
 def leaderboard():
     current_user_id = int(get_jwt_identity())
 
-    # Get all users sorted by points
+    
     users = User.query.order_by(User.points.desc()).all()
 
     leaderboard_data = []
@@ -211,23 +199,20 @@ def leaderboard():
             "is_current_user": user.id == current_user_id
         }
 
-        # Save current user separately
+        
         if user.id == current_user_id:
             current_user_data = user_data
 
-        # Add only top 10 for now
+        
         if index < 10:
             leaderboard_data.append(user_data)
 
-    # If current user is NOT in top 10, append them at bottom
+    
     if current_user_data and current_user_data["rank"] > 10:
         leaderboard_data.append(current_user_data)
 
     return jsonify(leaderboard_data), 200
 
-# ===============================
-# ADMIN STATS
-# ===============================
 
 
 @auth_bp.route("/admin/stats", methods=["GET"])
@@ -247,12 +232,10 @@ def admin_stats():
         "total_users": total_users,
         "total_scans": total_scans,
         "total_points": total_points,
-        "collectors": 0  # placeholder until collector module
+        "collectors": 0  
     }), 200
 
-# ===============================
-# ADMIN - GET ALL USERS
-# ===============================
+
 
 
 @auth_bp.route("/admin/users", methods=["GET"])
@@ -293,9 +276,7 @@ def get_all_users():
         })
 
     return jsonify(result), 200
-# ===============================
-# ADMIN - UPDATE USER ROLE
-# ===============================
+
 
 
 @auth_bp.route("/admin/users/<int:user_id>/role", methods=["PUT"])
@@ -324,9 +305,7 @@ def update_user_role(user_id):
     return jsonify({"msg": "Role updated successfully"}), 200
 
 
-# ===============================
-# ADMIN - DELETE USER
-# ===============================
+
 @auth_bp.route("/admin/users/<int:user_id>", methods=["DELETE"])
 @jwt_required()
 def delete_user(user_id):
@@ -367,9 +346,7 @@ def deactivate_collector(user_id):
     return jsonify({"msg": "Collector deactivated"}), 200
 
 
-# ===============================
-# ADMIN - ANALYTICS REPORT
-# ===============================
+
 @auth_bp.route("/admin/analytics", methods=["GET"])
 @jwt_required()
 def analytics_report():
@@ -414,9 +391,6 @@ def analytics_report():
         "collector_performance": collector_performance
     }), 200
 
-# ===============================
-# ADMIN - SYSTEM STATUS
-# ===============================
 
 
 @auth_bp.route("/admin/system-status", methods=["GET"])
@@ -428,17 +402,16 @@ def system_status():
     if not admin or admin.role != "admin":
         return jsonify({"msg": "Admins only"}), 403
 
-    # Database check
     try:
         db.session.execute("SELECT 1")
         database_status = "Connected"
     except:
         database_status = "Disconnected"
 
-    # AI Classification check (scan model exists)
-    ai_status = "Online"  # since your scan route works
+   
+    ai_status = "Online" 
 
-    # Collector network check
+  
     collector_count = User.query.filter_by(role="collector").count()
 
     if collector_count > 0:
@@ -467,7 +440,6 @@ def export_report():
     output = io.StringIO()
     writer = csv.writer(output)
 
-    # CSV Header
     writer.writerow([
         "Request ID",
         "Waste Type",
@@ -477,7 +449,7 @@ def export_report():
         "Created At"
     ])
 
-    # CSV Rows
+
     for r in requests:
         writer.writerow([
             r.id,
