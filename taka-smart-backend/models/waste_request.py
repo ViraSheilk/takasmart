@@ -11,20 +11,20 @@ class WasteRequest(db.Model):
     location = db.Column(db.String(255), nullable=False)
 
     status = db.Column(db.String(50), default="pending")
-    # pending → assigned → completed
+    
 
     evidence_image = db.Column(db.String(255), nullable=True)
 
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-    # Who created request
+    
     user_id = db.Column(
         db.Integer,
         db.ForeignKey("users.id"),
         nullable=False
     )
 
-    # Assigned collector
+    
     collector_id = db.Column(
         db.Integer,
         db.ForeignKey("users.id"),
