@@ -14,9 +14,8 @@ UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 
-# ==============================
-# DISPOSAL GUIDE
-# ==============================
+
+
 
 DISPOSAL_GUIDE = {
     "Plastics": "Dispose in the blue recycling bin.",
@@ -31,9 +30,6 @@ DISPOSAL_GUIDE = {
 }
 
 
-# ==============================
-# POINTS SYSTEM
-# ==============================
 
 POINTS_MAP = {
     "Plastics": 10,
@@ -48,9 +44,6 @@ POINTS_MAP = {
 }
 
 
-# ==============================
-# ANALYZE IMAGE (AI)
-# ==============================
 
 @scan_bp.route("/analyze", methods=["POST"])
 @jwt_required()
@@ -67,17 +60,16 @@ def analyze_scan():
 
     image = request.files["image"]
 
-    # Create unique filename
     unique_name = f"{uuid.uuid4()}_{secure_filename(image.filename)}"
     filepath = os.path.join(UPLOAD_FOLDER, unique_name)
 
-    # Save image
+ 
     image.save(filepath)
 
-    # Run AI classification
+ 
     waste_type, confidence = classify_image(filepath)
 
-    # Points calculation
+   
     points = POINTS_MAP.get(waste_type, 5)
 
     if user.points is None:
@@ -85,7 +77,6 @@ def analyze_scan():
 
     user.points += points
 
-    # Save scan record
     new_scan = Scan(
         waste_type=waste_type,
         confidence=confidence,
@@ -97,7 +88,6 @@ def analyze_scan():
     db.session.add(new_scan)
     db.session.commit()
 
-    # Get disposal instruction
     disposal_instruction = DISPOSAL_GUIDE.get(
         waste_type,
         "Dispose responsibly."
@@ -112,9 +102,7 @@ def analyze_scan():
     }), 200
 
 
-# ==============================
-# GET USER SCAN HISTORY
-# ==============================
+
 
 @scan_bp.route("/history", methods=["GET"])
 @jwt_required()
