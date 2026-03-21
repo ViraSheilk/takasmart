@@ -47,9 +47,7 @@ function Reports() {
             });
     }, []);
 
-    // =============================
-    // EXPORT CSV
-    // =============================
+  
     const handleExport = () => {
         const token = localStorage.getItem("token");
 
@@ -68,9 +66,7 @@ function Reports() {
             });
     };
 
-    // =============================
-    // STATUS DISTRIBUTION
-    // =============================
+  
     const pending = requests.filter(r => r.status === "pending").length;
     const assigned = requests.filter(r => r.status === "assigned").length;
     const submitted = requests.filter(r => r.status === "submitted").length;
@@ -104,9 +100,7 @@ function Reports() {
         ],
     };
 
-    // =============================
-    // WASTE HOTSPOTS
-    // =============================
+   
     const locationCounts = {};
     requests.forEach(r => {
         locationCounts[r.location] = (locationCounts[r.location] || 0) + 1;
@@ -123,9 +117,7 @@ function Reports() {
         ],
     };
 
-    // =============================
-    // WASTE TYPE ANALYSIS
-    // =============================
+   
     const wasteTypeCounts = {};
     requests.forEach(r => {
         wasteTypeCounts[r.waste_type] = (wasteTypeCounts[r.waste_type] || 0) + 1;
