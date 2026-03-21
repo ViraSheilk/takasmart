@@ -7,9 +7,6 @@ const ManageUsers = () => {
 
     const token = localStorage.getItem("token");
 
-    // ===============================
-    // FETCH ALL USERS
-    // ===============================
     const fetchUsers = async () => {
         try {
             const res = await fetch("http://localhost:5000/api/auth/admin/users", {
@@ -35,9 +32,7 @@ const ManageUsers = () => {
         fetchUsers();
     }, []);
 
-    // ===============================
-    // UPDATE ROLE
-    // ===============================
+   
     const updateRole = async (userId, newRole) => {
         try {
             const res = await fetch(
@@ -60,9 +55,7 @@ const ManageUsers = () => {
         }
     };
 
-    // ===============================
-    // DELETE USER
-    // ===============================
+    
     const deleteUser = async (userId) => {
         if (!window.confirm("Are you sure you want to delete this user?"))
             return;
