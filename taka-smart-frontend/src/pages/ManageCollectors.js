@@ -43,7 +43,7 @@ function ManageCollectors() {
     return (
         <Layout>
             <div className="collector-container">
-                <h2>🚛 Collector Performance Dashboard</h2>
+                <h2>Collector Performance Dashboard</h2>
 
                 <table className="collector-table">
                     <thead>
